@@ -1,0 +1,28 @@
+export const markets = {
+  US: "United States",
+  KE: "Kenya",
+  GB: "United Kingdom",
+  IN: "India",
+  CA: "Canada",
+  AU: "Australia",
+  NG: "Nigeria",
+  ZA: "South Africa",
+  DE: "Germany",
+  FR: "France",
+  BR: "Brazil",
+  JP: "Japan",
+  PH: "Philippines",
+  MX: "Mexico",
+};
+export const topics = {
+  popular: "Popular",
+  gaming: "Gaming",
+  money: "Personal finance",
+  growth: "Self improvement",
+  docs: "Documentaries",
+  tech: "Tech reviews",
+  fitness: "Fitness",
+  food: "Cooking",
+  football: "Football highlights",
+  music: "Music",
+};

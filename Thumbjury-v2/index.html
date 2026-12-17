@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Thumbjury — YouTube thumbnail preview &amp; tester</title>
+    <meta
+      name="description"
+      content="Preview your thumbnail and title in a YouTube-style feed. Shuffle videos, switch to mobile and check contrast, clutter and timestamp placement for free."
+    />
+    <link rel="icon" href="/judge.webp" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./" aria-label="Thumbjury home"
+          ><img src="/judge.webp" alt="" width="55" height="55" /><span
+            >thumb<span>jury</span></span
+          ></a
+        >
+        <div class="actions">
+          <button id="help">
+            <i data-lucide="circle-help"></i><span>How it works</span></button
+          ><button id="theme" aria-label="Switch to dark mode">
+            <i data-lucide="moon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 class="sr">YouTube thumbnail tester</h1>
+      <section class="inputs" aria-label="Your video">
+        <div id="drop">
+          <button id="pick">
+            <i data-lucide="image-up"></i><b>Upload thumbnail</b
+            ><small>Drop or paste an image</small>
+          </button>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            id="file"
+            hidden
+          />
+          <button
+            id="remove"
+            title="Remove image"
+            aria-label="Remove image"
+            hidden
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="details">
+          <label class="title"
+            >Video title <small class="optional">(optional)</small> <span id="counter">0 / 100</span
+            ><input
+              id="title"
+              maxlength="100"
+              placeholder="Auto-filled on upload"
+              autocomplete="off"
+          /></label>
+          <form id="channelForm" class="lookup">
+            <label for="handle">YouTube channel <small class="optional">(optional)</small></label>
+            <div class="input-action">
+              <input id="handle" placeholder="@handle or channel URL" maxlength="200" autocomplete="off" />
+              <button type="submit" id="findChannel">Find channel</button>
+            </div>
+          </form>
+          <div id="channelResult" hidden aria-live="polite"></div>
+          <div class="fields">
+            <label
+              >Channel name<input
+                id="channel"
+                placeholder="Your channel"
+                maxlength="100"
+            /></label>
+            <label
+              >Views<input id="views" placeholder="125K" maxlength="16"
+            /></label>
+            <label
+              >Duration<input id="duration" placeholder="8:24" maxlength="8"
+            /></label>
+          </div>
+        </div>
+        <div class="verdict">
+          <span class="heading">Thumbnail score</span>
+          <div class="number">
+            <output id="score" aria-live="polite">—</output><span>/100</span>
+          </div>
+          <button id="review">
+            <i data-lucide="gavel"></i><span>Judge thumbnail</span>
+          </button>
+        </div>
+      </section>
+      <p role="alert" id="error" hidden></p>
+      <section aria-label="Preview">
+        <div class="bar toolbar">
+          <div class="actions">
+            <h2>Feed preview</h2>
+            <label class="source"
+              ><select aria-label="Feed source" id="market">
+                <option value="">Curated videos</option></select
+              ><i data-lucide="chevron-down"></i></label
+            ><label class="source"
+              ><select id="topic" aria-label="Video topic"></select
+              ><i data-lucide="chevron-down"></i
+            ></label>
+          </div>
+          <div class="actions">
+            <div class="toggle">
+              <button
+                id="desktop"
+                aria-pressed="true"
+                title="Desktop"
+                aria-label="Desktop"
+              >
+                <i data-lucide="monitor"></i></button
+              ><button
+                id="mobile"
+                aria-pressed="false"
+                title="Mobile"
+                aria-label="Mobile"
+              >
+                <i data-lucide="smartphone"></i>
+              </button>
+            </div>
+            <button id="shuffle"><i data-lucide="shuffle"></i>Shuffle</button>
+          </div>
+        </div>
+        <form id="searchForm" class="search-form">
+          <div class="input-action">
+            <input id="query" aria-label="Search YouTube competitors" placeholder="Search YouTube videos to compare with yours" maxlength="100" />
+            <button type="submit">Search</button>
+            <button id="useTitle" type="button" title="Use your video title as the search query">Use title</button>
+          </div>
+        </form>
+        <div id="status" role="status" hidden></div>
+        <div id="feed"></div>
+      </section>
+      <footer class="bar">
+        <span
+          >Thumbjury is an independent simulator. Your image stays on this
+          device.</span
+        ><button id="about">Scoring &amp; privacy</button>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="bar">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <section></section>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
